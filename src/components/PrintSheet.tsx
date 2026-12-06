@@ -17,15 +17,21 @@ export const PrintSheet: React.FC<{
           <div className="print-class-pill">
             Classe : <strong>{classGroup.name}</strong>
           </div>
-          {settings.schoolName && <div className="print-meta">{settings.schoolName}</div>}
+          {settings.schoolName && <div className="print-school">{settings.schoolName}</div>}
+        </div>
+        <div className="print-header-center">
+          <div className="print-doc-title">Fiche de Suivi &amp; d’Évaluation</div>
+          <div className="print-doc-sub">
+            {classGroup.level} · {classGroup.students.length} élèves
+          </div>
         </div>
         <div className="print-header-right">
           {settings.academicYear && (
-            <div className="print-meta">Année scolaire : {settings.academicYear}</div>
+            <div className="print-meta">Année scolaire : <strong>{settings.academicYear}</strong></div>
           )}
           {(settings.teacherName || settings.subject) && (
             <div className="print-meta">
-              {settings.teacherName && <span>Prof. {settings.teacherName}</span>}
+              {settings.teacherName && <span>Prof. <strong>{settings.teacherName}</strong></span>}
               {settings.teacherName && settings.subject && <span> · </span>}
               {settings.subject && <span>{settings.subject}</span>}
             </div>
@@ -106,7 +112,7 @@ export const PrintSheet: React.FC<{
                 <td className="cell-name" dir="auto">
                   {student ? `${student.lastName} ${student.firstName}`.trim() : ''}
                 </td>
-                <td className="cell-pm tabular-nums">
+                <td className={`cell-pm tabular-nums ${pm > 0 ? 'is-pos' : pm < 0 ? 'is-neg' : ''}`}>
                   {student && pm !== 0 ? formatPoints(pm) : ''}
                 </td>
 
@@ -114,7 +120,7 @@ export const PrintSheet: React.FC<{
                 <td className="cell-grade tabular-nums">{student?.t1.evalContinue ?? ''}</td>
                 <td className="cell-grade tabular-nums">{student?.t1.devoir ?? ''}</td>
                 <td className="cell-grade tabular-nums">{student?.t1.composition ?? ''}</td>
-                <td className="cell-moy tabular-nums">
+                <td className="cell-moy cell-moy-t1 tabular-nums">
                   {student ? computeMoyenne(student.t1) : ''}
                 </td>
 
@@ -122,7 +128,7 @@ export const PrintSheet: React.FC<{
                 <td className="cell-grade tabular-nums">{student?.t2.evalContinue ?? ''}</td>
                 <td className="cell-grade tabular-nums">{student?.t2.devoir ?? ''}</td>
                 <td className="cell-grade tabular-nums">{student?.t2.composition ?? ''}</td>
-                <td className="cell-moy tabular-nums">
+                <td className="cell-moy cell-moy-t2 tabular-nums">
                   {student ? computeMoyenne(student.t2) : ''}
                 </td>
 
@@ -130,7 +136,7 @@ export const PrintSheet: React.FC<{
                 <td className="cell-grade tabular-nums">{student?.t3.evalContinue ?? ''}</td>
                 <td className="cell-grade tabular-nums">{student?.t3.devoir ?? ''}</td>
                 <td className="cell-grade tabular-nums">{student?.t3.composition ?? ''}</td>
-                <td className="cell-moy tabular-nums">
+                <td className="cell-moy cell-moy-t3 tabular-nums">
                   {student ? computeMoyenne(student.t3) : ''}
                 </td>
               </tr>

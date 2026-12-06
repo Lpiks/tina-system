@@ -904,23 +904,43 @@ input[type='number'] {
 .print-sheet {
   width: 100%;
   background: #fff;
-  color: #000;
+  color: #0f172a;
   font-family: Arial, Helvetica, 'Noto Sans Arabic', sans-serif;
 }
 
 .print-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 2px solid #6d28d9;
 }
 
 .print-header-left,
 .print-header-right {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
+}
+
+.print-header-center {
+  text-align: center;
+}
+
+.print-doc-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #1e1b4b;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.print-doc-sub {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #64748b;
 }
 
 .print-header-right {
@@ -931,79 +951,105 @@ input[type='number'] {
   display: inline-block;
   background: #6d28d9;
   color: #fff;
-  padding: 4px 12px;
-  border-radius: 6px;
-  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 5px;
+  font-size: 11px;
   width: fit-content;
 }
 
-.print-meta {
-  font-size: 10px;
+.print-school {
+  font-size: 9.5px;
   color: #334155;
-  font-weight: 600;
+  font-weight: 700;
+}
+
+.print-meta {
+  font-size: 9.5px;
+  color: #334155;
+  font-weight: 500;
 }
 
 .print-table {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
-  font-size: 10px;
+  font-size: 9.5px;
+  border: 1.5px solid #334155;
 }
 
 .print-table th,
 .print-table td {
-  border: 1px solid #1e293b;
-  padding: 2px 3px;
+  border: 1px solid #94a3b8;
+  padding: 1.5px 3px;
   text-align: center;
   vertical-align: middle;
 }
 
+.print-table thead th {
+  border-color: #334155;
+}
+
 .col-num {
   width: 24px;
-  background: #e2e8f0;
-  font-weight: 700;
+  background: #f1f5f9;
+  color: #334155;
+  font-weight: 800;
+  font-size: 9.5px;
 }
 
 .col-name {
-  width: 34%;
-  background: #e8eef7;
-  color: #991b1b;
-  font-size: 13px;
-  font-weight: 700;
+  width: 27%;
+  background: #f1f5f9;
+  color: #1e1b4b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
 }
 
 .col-pm {
-  width: 34px;
-  background: #f3e8ff;
+  width: 30px;
+  background: #ede9fe;
   color: #5b21b6;
   font-weight: 800;
-  font-size: 11px;
+  font-size: 10px;
 }
 
 .trim-head {
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #0f172a;
   padding: 4px 2px !important;
+  letter-spacing: 0.01em;
 }
 
 .trim-t1 {
-  background: #67f3f3;
+  background: #cffafe;
 }
 .trim-t2 {
-  background: #7df78d;
+  background: #dcfce7;
 }
 .trim-t3 {
-  background: #fff685;
+  background: #fef3c7;
 }
 
 .sub-head {
-  height: 82px;
-  font-size: 9px;
+  height: 76px;
+  font-size: 8.5px;
   font-weight: 600;
+  color: #1e293b;
   padding: 2px !important;
 }
 .sub-head.is-bold {
   font-weight: 800;
+}
+.sub-head.trim-t1.is-bold {
+  background: #a5f3fc;
+}
+.sub-head.trim-t2.is-bold {
+  background: #bbf7d0;
+}
+.sub-head.trim-t3.is-bold {
+  background: #fde68a;
 }
 
 .sub-head span {
@@ -1014,36 +1060,61 @@ input[type='number'] {
 }
 
 .print-table tbody tr {
-  height: 15.5px;
+  height: 15px;
+}
+
+.print-table tbody tr:nth-child(even) {
+  background: #f8fafc;
 }
 
 .cell-num {
   font-weight: 700;
-  font-size: 9px;
+  font-size: 8.5px;
+  color: #475569;
+  background: #f8fafc;
 }
 
 .cell-name {
   text-align: right !important;
   padding-inline: 6px !important;
   font-weight: 600;
-  font-size: 10px;
+  font-size: 9.5px;
+  color: #0f172a;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .cell-pm {
-  font-weight: 700;
-  font-size: 9.5px;
+  font-weight: 800;
+  font-size: 9px;
+  background: rgba(237, 233, 254, 0.35);
+}
+.cell-pm.is-pos {
+  color: #047857;
+}
+.cell-pm.is-neg {
+  color: #b91c1c;
 }
 
 .cell-grade {
-  font-size: 9px;
+  font-size: 8.5px;
+  color: #1e293b;
 }
 
 .cell-moy {
-  font-weight: 700;
-  font-size: 9px;
+  font-weight: 800;
+  font-size: 8.5px;
+  color: #0f172a;
+}
+.cell-moy-t1 {
+  background: rgba(207, 250, 254, 0.35);
+}
+.cell-moy-t2 {
+  background: rgba(220, 252, 231, 0.35);
+}
+.cell-moy-t3 {
+  background: rgba(254, 243, 199, 0.35);
 }
 
 @media (max-width: 540px) {
