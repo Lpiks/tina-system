@@ -910,7 +910,7 @@ input[type='number'] {
 }
 
 .pdf-a4-canvas .print-table tbody tr {
-  height: 17.5px;
+  height: 17.2px;
 }
 
 .preview-paper-frame {
@@ -1075,7 +1075,7 @@ input[type='number'] {
 }
 
 .sub-head {
-  height: 82px;
+  height: 98px;
   font-size: 8.5px;
   font-weight: 600;
   color: #1e293b;
