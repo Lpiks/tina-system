@@ -49,8 +49,7 @@ export const PrintSheet: React.FC<{
               Nom et prénom
             </th>
             <th className="col-pm" rowSpan={2}>
-              <div>+ / −</div>
-              <div className="col-pm-trim">({activeTrimester.toUpperCase()})</div>
+              <span className="col-pm-vertical">+ / − ({activeTrimester.toUpperCase()})</span>
             </th>
             <th className="trim-head trim-t1" colSpan={4}>
               Premier trimestre
