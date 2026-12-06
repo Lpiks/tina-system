@@ -915,7 +915,12 @@ input[type='number'] {
   border-radius: 10px;
   padding: 12px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   box-shadow: var(--shadow-sm);
+}
+
+.preview-paper-frame .print-sheet {
+  min-width: 680px;
 }
 
 .print-only {
@@ -976,6 +981,7 @@ input[type='number'] {
   border-radius: 5px;
   font-size: 11px;
   width: fit-content;
+  white-space: nowrap;
 }
 
 .print-school {
