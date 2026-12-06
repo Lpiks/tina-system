@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpDown,
   Download,
@@ -13,7 +13,7 @@ import {
   UserPlus,
   WifiOff,
 } from 'lucide-react';
-import html2pdf from 'html2pdf.js';
+import { exportVectorPdf } from './utils/exportVectorPdf';
 import { INITIAL_STATE } from './data/initialClasses';
 import type { AppState, ClassGroup, SchoolSettings, Student, TrimesterKey } from './types';
 import {
@@ -37,7 +37,6 @@ export function App() {
   const [exportingPdf, setExportingPdf] = useState(false);
   const [isOffline, setIsOffline] = useState(() => !navigator.onLine);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
-  const pdfTargetRef = useRef<HTMLDivElement>(null);
 
   // Modals
   const [classModal, setClassModal] = useState<{ open: boolean; mode: 'create' | 'rename' }>({
@@ -310,22 +309,12 @@ export function App() {
     });
   };
 
-  const handleDownloadPdf = async () => {
-    if (!pdfTargetRef.current || !activeClass || exportingPdf) return;
+  const handleDownloadPdf = () => {
+    if (!activeClass || exportingPdf) return;
     setExportingPdf(true);
     try {
-      const safeName = activeClass.name.replace(/[^a-zA-Z0-9_-]/g, '_');
-      await html2pdf()
-        .set({
-          margin: [6, 6, 6, 6],
-          filename: `Fiche-${safeName}.pdf`,
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', windowWidth: 740 },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-        })
-        .from(pdfTargetRef.current)
-        .save();
-      pushToast(`Fiche-${safeName}.pdf téléchargée`, 'success');
+      const filename = exportVectorPdf(activeClass, state.settings, state.activeTrimester);
+      pushToast(`${filename} téléchargée`, 'success');
     } catch {
       pushToast('Erreur PDF — ouverture impression', 'danger');
       window.print();
@@ -635,19 +624,6 @@ export function App() {
             </div>
           </main>
         )}
-      </div>
-
-      {/* Offscreen A4 Container for 1-tap Direct PDF Download (works on phone & desktop) */}
-      <div className="pdf-offscreen no-print" aria-hidden="true">
-        <div ref={pdfTargetRef} className="pdf-a4-canvas">
-          {activeClass && (
-            <PrintSheet
-              classGroup={activeClass}
-              settings={state.settings}
-              activeTrimester={state.activeTrimester}
-            />
-          )}
-        </div>
       </div>
 
       {/* Dedicated A4 Print Output (Visible only when printing) */}
