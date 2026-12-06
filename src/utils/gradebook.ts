@@ -11,6 +11,9 @@ export function loadAppState(): AppState {
     if (!parsed || !Array.isArray(parsed.classes) || parsed.classes.length === 0) {
       return INITIAL_STATE;
     }
+    if ((parsed.version ?? 1) < INITIAL_STATE.version) {
+      return INITIAL_STATE;
+    }
     return {
       version: parsed.version ?? 1,
       settings: {

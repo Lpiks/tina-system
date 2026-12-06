@@ -1075,10 +1075,10 @@ input[type='number'] {
 }
 
 .cell-name {
-  text-align: right !important;
+  text-align: left !important;
   padding-inline: 6px !important;
   font-weight: 600;
-  font-size: 11px;
+  font-size: 10.5px;
   color: #0f172a;
   white-space: nowrap;
   overflow: hidden;
