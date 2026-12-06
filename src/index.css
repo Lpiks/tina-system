@@ -888,6 +888,27 @@ input[type='number'] {
   margin-bottom: 12px;
 }
 
+.preview-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pdf-offscreen {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.pdf-a4-canvas {
+  width: 794px;
+  background: #ffffff;
+  padding: 8px;
+}
+
 .preview-paper-frame {
   background: #fff;
   border: 1px solid var(--border);
