@@ -72,7 +72,7 @@ export const PrintSheet: React.FC<{
               <span>Composition / 20</span>
             </th>
             <th className="sub-head trim-t1 is-bold">
-              <span>Moyenne trimestrielle</span>
+              <span>Moyenne</span>
             </th>
 
             <th className="sub-head trim-t2">
@@ -85,7 +85,7 @@ export const PrintSheet: React.FC<{
               <span>Composition / 20</span>
             </th>
             <th className="sub-head trim-t2 is-bold">
-              <span>Moyenne trimestrielle</span>
+              <span>Moyenne</span>
             </th>
 
             <th className="sub-head trim-t3">
@@ -98,7 +98,7 @@ export const PrintSheet: React.FC<{
               <span>Composition / 20</span>
             </th>
             <th className="sub-head trim-t3 is-bold">
-              <span>Moyenne trimestrielle</span>
+              <span>Moyenne</span>
             </th>
           </tr>
         </thead>
