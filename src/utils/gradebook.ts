@@ -19,6 +19,8 @@ export function loadAppState(): AppState {
       settings: {
         ...INITIAL_STATE.settings,
         ...(parsed.settings ?? {}),
+        teacherName: parsed.settings?.teacherName || INITIAL_STATE.settings.teacherName,
+        subject: parsed.settings?.subject || INITIAL_STATE.settings.subject,
       },
       classes: parsed.classes,
       activeClassId:

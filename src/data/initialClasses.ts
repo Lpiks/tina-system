@@ -232,8 +232,8 @@ export const INITIAL_STATE: AppState = {
   settings: {
     schoolName: 'CEM 1200 Logements Birtouta',
     academicYear: '2026 / 2027',
-    teacherName: '',
-    subject: '',
+    teacherName: 'Akak Nesrine',
+    subject: 'Français',
   },
   classes: INITIAL_CLASSES,
   activeClassId: '1am2',
