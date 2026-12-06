@@ -1060,7 +1060,7 @@ input[type='number'] {
 }
 
 .print-table tbody tr {
-  height: 15px;
+  height: 19.5px;
 }
 
 .print-table tbody tr:nth-child(even) {
@@ -1069,7 +1069,7 @@ input[type='number'] {
 
 .cell-num {
   font-weight: 700;
-  font-size: 8.5px;
+  font-size: 9.5px;
   color: #475569;
   background: #f8fafc;
 }
@@ -1078,7 +1078,7 @@ input[type='number'] {
   text-align: right !important;
   padding-inline: 6px !important;
   font-weight: 600;
-  font-size: 9.5px;
+  font-size: 11px;
   color: #0f172a;
   white-space: nowrap;
   overflow: hidden;
@@ -1087,7 +1087,7 @@ input[type='number'] {
 
 .cell-pm {
   font-weight: 800;
-  font-size: 9px;
+  font-size: 10px;
   background: rgba(237, 233, 254, 0.35);
 }
 .cell-pm.is-pos {
@@ -1098,13 +1098,13 @@ input[type='number'] {
 }
 
 .cell-grade {
-  font-size: 8.5px;
+  font-size: 10px;
   color: #1e293b;
 }
 
 .cell-moy {
   font-weight: 800;
-  font-size: 8.5px;
+  font-size: 10px;
   color: #0f172a;
 }
 .cell-moy-t1 {
