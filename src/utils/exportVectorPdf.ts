@@ -133,21 +133,21 @@ export function exportVectorPdf(
           content: '',
           styles: {
             fillColor: i === 0 ? ([165, 243, 252] as [number, number, number]) : ([207, 250, 254] as [number, number, number]),
-            minCellHeight: 23.5,
+            minCellHeight: 25.5,
           },
         })),
         ...SUB_HEADERS.map((_, i) => ({
           content: '',
           styles: {
             fillColor: i === 0 ? ([187, 247, 208] as [number, number, number]) : ([220, 252, 231] as [number, number, number]),
-            minCellHeight: 23.5,
+            minCellHeight: 25.5,
           },
         })),
         ...SUB_HEADERS.map((_, i) => ({
           content: '',
           styles: {
             fillColor: i === 0 ? ([253, 230, 138] as [number, number, number]) : ([254, 243, 199] as [number, number, number]),
-            minCellHeight: 23.5,
+            minCellHeight: 25.5,
           },
         })),
       ],
@@ -161,7 +161,7 @@ export function exportVectorPdf(
       lineWidth: 0.2,
       cellPadding: { top: 0.7, right: 1.2, bottom: 0.7, left: 1.5 },
       valign: 'middle',
-      minCellHeight: 5.3,
+      minCellHeight: 5.2,
       textColor: [15, 23, 42],
     },
     headStyles: {
@@ -200,11 +200,12 @@ export function exportVectorPdf(
         const subIdx = (data.column.index - 2) % 4;
         const label = SUB_HEADERS[subIdx];
         doc.setFont('helvetica', subIdx === 0 ? 'bold' : 'normal');
-        doc.setFontSize(subIdx === 0 ? 8.2 : 7.2);
+        doc.setFontSize(subIdx === 0 ? 8.2 : 7.0);
         doc.setTextColor(30, 41, 59);
+        const textW = doc.getTextWidth(label);
         const cx = data.cell.x + data.cell.width / 2 + 0.9;
-        const bottomY = data.cell.y + data.cell.height - 2;
-        doc.text(label, cx, bottomY, { angle: 90 });
+        const startY = data.cell.y + (data.cell.height + textW) / 2;
+        doc.text(label, cx, startY, { angle: 90 });
       }
     },
   });
