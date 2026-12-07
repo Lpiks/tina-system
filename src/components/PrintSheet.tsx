@@ -1,12 +1,12 @@
 import React from 'react';
 import type { ClassGroup, SchoolSettings, TrimesterKey } from '../types';
-import { computeMoyenne, formatPoints } from '../utils/gradebook';
+import { formatPoints } from '../utils/gradebook';
 
 export const PrintSheet: React.FC<{
   classGroup: ClassGroup;
   settings: SchoolSettings;
   activeTrimester: TrimesterKey;
-}> = ({ classGroup, settings, activeTrimester }) => {
+}> = ({ classGroup, settings }) => {
   const minRows = 45;
   const totalRows = Math.max(minRows, classGroup.students.length);
 
@@ -48,9 +48,6 @@ export const PrintSheet: React.FC<{
             <th className="col-name" rowSpan={2}>
               Nom et prénom
             </th>
-            <th className="col-pm" rowSpan={2}>
-              <span className="col-pm-vertical">+ / − ({activeTrimester.toUpperCase()})</span>
-            </th>
             <th className="trim-head trim-t1" colSpan={4}>
               Premier trimestre
             </th>
@@ -62,32 +59,35 @@ export const PrintSheet: React.FC<{
             </th>
           </tr>
           <tr>
-            <th className="sub-head trim-t1">
-              <span>Évaluation continue</span>
-            </th>
-            <th className="sub-head trim-t1">
-              <span>Devoir / 20</span>
-            </th>
-            <th className="sub-head trim-t1">
-              <span>Composition / 20</span>
-            </th>
             <th className="sub-head trim-t1 is-bold">
-              <span>Moyenne</span>
+              <span>+ / −</span>
             </th>
-
-            <th className="sub-head trim-t2">
+            <th className="sub-head trim-t1">
               <span>Évaluation continue</span>
             </th>
-            <th className="sub-head trim-t2">
+            <th className="sub-head trim-t1">
               <span>Devoir / 20</span>
             </th>
-            <th className="sub-head trim-t2">
+            <th className="sub-head trim-t1">
               <span>Composition / 20</span>
             </th>
+
             <th className="sub-head trim-t2 is-bold">
-              <span>Moyenne</span>
+              <span>+ / −</span>
+            </th>
+            <th className="sub-head trim-t2">
+              <span>Évaluation continue</span>
+            </th>
+            <th className="sub-head trim-t2">
+              <span>Devoir / 20</span>
+            </th>
+            <th className="sub-head trim-t2">
+              <span>Composition / 20</span>
             </th>
 
+            <th className="sub-head trim-t3 is-bold">
+              <span>+ / −</span>
+            </th>
             <th className="sub-head trim-t3">
               <span>Évaluation continue</span>
             </th>
@@ -96,49 +96,46 @@ export const PrintSheet: React.FC<{
             </th>
             <th className="sub-head trim-t3">
               <span>Composition / 20</span>
-            </th>
-            <th className="sub-head trim-t3 is-bold">
-              <span>Moyenne</span>
             </th>
           </tr>
         </thead>
         <tbody>
           {Array.from({ length: totalRows }).map((_, idx) => {
             const student = classGroup.students[idx];
-            const pm = student ? student[activeTrimester].points : 0;
+            const pm1 = student ? student.t1.points : 0;
+            const pm2 = student ? student.t2.points : 0;
+            const pm3 = student ? student.t3.points : 0;
+
             return (
               <tr key={student ? student.id : `empty-${idx}`}>
                 <td className="cell-num tabular-nums">{String(idx + 1).padStart(2, '0')}</td>
                 <td className="cell-name" dir="auto">
                   {student ? `${student.lastName} ${student.firstName}`.trim() : ''}
                 </td>
-                <td className={`cell-pm tabular-nums ${pm > 0 ? 'is-pos' : pm < 0 ? 'is-neg' : ''}`}>
-                  {student && pm !== 0 ? formatPoints(pm) : ''}
-                </td>
 
                 {/* T1 */}
+                <td className={`cell-pm cell-pm-t1 tabular-nums ${pm1 > 0 ? 'is-pos' : pm1 < 0 ? 'is-neg' : ''}`}>
+                  {student && pm1 !== 0 ? formatPoints(pm1) : ''}
+                </td>
                 <td className="cell-grade tabular-nums">{student?.t1.evalContinue ?? ''}</td>
                 <td className="cell-grade tabular-nums">{student?.t1.devoir ?? ''}</td>
                 <td className="cell-grade tabular-nums">{student?.t1.composition ?? ''}</td>
-                <td className="cell-moy cell-moy-t1 tabular-nums">
-                  {student ? computeMoyenne(student.t1) : ''}
-                </td>
 
                 {/* T2 */}
+                <td className={`cell-pm cell-pm-t2 tabular-nums ${pm2 > 0 ? 'is-pos' : pm2 < 0 ? 'is-neg' : ''}`}>
+                  {student && pm2 !== 0 ? formatPoints(pm2) : ''}
+                </td>
                 <td className="cell-grade tabular-nums">{student?.t2.evalContinue ?? ''}</td>
                 <td className="cell-grade tabular-nums">{student?.t2.devoir ?? ''}</td>
                 <td className="cell-grade tabular-nums">{student?.t2.composition ?? ''}</td>
-                <td className="cell-moy cell-moy-t2 tabular-nums">
-                  {student ? computeMoyenne(student.t2) : ''}
-                </td>
 
                 {/* T3 */}
+                <td className={`cell-pm cell-pm-t3 tabular-nums ${pm3 > 0 ? 'is-pos' : pm3 < 0 ? 'is-neg' : ''}`}>
+                  {student && pm3 !== 0 ? formatPoints(pm3) : ''}
+                </td>
                 <td className="cell-grade tabular-nums">{student?.t3.evalContinue ?? ''}</td>
                 <td className="cell-grade tabular-nums">{student?.t3.devoir ?? ''}</td>
                 <td className="cell-grade tabular-nums">{student?.t3.composition ?? ''}</td>
-                <td className="cell-moy cell-moy-t3 tabular-nums">
-                  {student ? computeMoyenne(student.t3) : ''}
-                </td>
               </tr>
             );
           })}

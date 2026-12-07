@@ -1029,7 +1029,7 @@ input[type='number'] {
 }
 
 .col-name {
-  width: 27%;
+  width: 31%;
   background: #f1f5f9;
   color: #1e1b4b;
   font-size: 12px;
@@ -1132,7 +1132,15 @@ input[type='number'] {
 .cell-pm {
   font-weight: 800;
   font-size: 10px;
-  background: rgba(237, 233, 254, 0.35);
+}
+.cell-pm-t1 {
+  background: rgba(207, 250, 254, 0.35);
+}
+.cell-pm-t2 {
+  background: rgba(220, 252, 231, 0.35);
+}
+.cell-pm-t3 {
+  background: rgba(254, 243, 199, 0.35);
 }
 .cell-pm.is-pos {
   color: #047857;
