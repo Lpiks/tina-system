@@ -115,8 +115,8 @@ export function exportVectorPdf(
   }
 
   autoTable(doc, {
-    startY: 20.5,
-    margin: { left: marginX, right: marginX, bottom: 5 },
+    startY: 20,
+    margin: { left: marginX, right: marginX, bottom: 4 },
     tableWidth: usableW,
     theme: 'grid',
     head: [
@@ -133,21 +133,21 @@ export function exportVectorPdf(
           content: '',
           styles: {
             fillColor: i === 0 ? ([165, 243, 252] as [number, number, number]) : ([207, 250, 254] as [number, number, number]),
-            minCellHeight: 25,
+            minCellHeight: 23.5,
           },
         })),
         ...SUB_HEADERS.map((_, i) => ({
           content: '',
           styles: {
             fillColor: i === 0 ? ([187, 247, 208] as [number, number, number]) : ([220, 252, 231] as [number, number, number]),
-            minCellHeight: 25,
+            minCellHeight: 23.5,
           },
         })),
         ...SUB_HEADERS.map((_, i) => ({
           content: '',
           styles: {
             fillColor: i === 0 ? ([253, 230, 138] as [number, number, number]) : ([254, 243, 199] as [number, number, number]),
-            minCellHeight: 25,
+            minCellHeight: 23.5,
           },
         })),
       ],
@@ -156,12 +156,12 @@ export function exportVectorPdf(
     columnStyles: colStyles,
     styles: {
       font: 'helvetica',
-      fontSize: 7.5,
+      fontSize: 8.2,
       lineColor: [148, 163, 184],
       lineWidth: 0.2,
-      cellPadding: { top: 0.9, right: 1.2, bottom: 0.9, left: 1.5 },
+      cellPadding: { top: 0.7, right: 1.2, bottom: 0.7, left: 1.5 },
       valign: 'middle',
-      minCellHeight: 5.1,
+      minCellHeight: 5.3,
       textColor: [15, 23, 42],
     },
     headStyles: {
@@ -178,10 +178,11 @@ export function exportVectorPdf(
       const col = data.column.index;
       if (col === 0) {
         data.cell.styles.fontStyle = 'bold';
+        data.cell.styles.fontSize = 8.2;
         data.cell.styles.textColor = [71, 85, 105];
       } else if (col === 1) {
         data.cell.styles.fontStyle = 'bold';
-        data.cell.styles.fontSize = 7.8;
+        data.cell.styles.fontSize = 8.6;
       } else if (col === 2 || col === 6 || col === 10) {
         if (col === 2) data.cell.styles.fillColor = [235, 252, 254];
         else if (col === 6) data.cell.styles.fillColor = [238, 253, 243];
