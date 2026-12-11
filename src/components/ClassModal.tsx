@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Users, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { FileSpreadsheet, Users, X } from 'lucide-react';
 import { CustomSelect } from './ui/Modals';
 
 export const ClassModal: React.FC<{
@@ -8,11 +8,21 @@ export const ClassModal: React.FC<{
   initialName?: string;
   initialLevel?: string;
   onClose: () => void;
+  onImportExcel?: (file: File) => void;
   onSubmit: (data: { name: string; level: string; bulkLines?: string }) => void;
-}> = ({ open, mode, initialName = '', initialLevel = '1ère Année Moyenne', onClose, onSubmit }) => {
+}> = ({
+  open,
+  mode,
+  initialName = '',
+  initialLevel = '1ère Année Moyenne',
+  onClose,
+  onImportExcel,
+  onSubmit,
+}) => {
   const [name, setName] = useState(initialName);
   const [level, setLevel] = useState(initialLevel);
   const [bulkLines, setBulkLines] = useState('');
+  const excelInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (open) {
@@ -53,6 +63,34 @@ export const ClassModal: React.FC<{
         </div>
 
         <form onSubmit={handleSubmit} className="modal-form">
+          {mode === 'create' && onImportExcel && (
+            <div className="excel-import-banner">
+              <div>
+                <strong>Importer depuis Excel (.xlsx)</strong>
+                <p>Lecture seule — votre fichier Excel ne sera pas modifié.</p>
+              </div>
+              <button
+                type="button"
+                className="btn-secondary btn-compact"
+                onClick={() => excelInputRef.current?.click()}
+              >
+                <FileSpreadsheet size={15} />
+                <span>Choisir .xlsx</span>
+              </button>
+              <input
+                ref={excelInputRef}
+                type="file"
+                accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+                className="sr-only"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) onImportExcel(file);
+                  e.target.value = '';
+                }}
+              />
+            </div>
+          )}
+
           <div className="form-field">
             <label htmlFor="class-name-input">Nom de la classe (ex: 3AM1, 4AM2)</label>
             <input

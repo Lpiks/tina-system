@@ -14,6 +14,7 @@ import {
   WifiOff,
 } from 'lucide-react';
 import { exportVectorPdf } from './utils/exportVectorPdf';
+import { mergeImportedClasses, parseExcelWorkbook } from './utils/importExcel';
 import { INITIAL_STATE } from './data/initialClasses';
 import type { AppState, ClassGroup, SchoolSettings, Student, TrimesterKey } from './types';
 import {
@@ -293,6 +294,34 @@ export function App() {
       pushToast('Sauvegarde restaurée avec succès', 'success');
     } catch {
       pushToast('Erreur de lecture du fichier JSON', 'danger');
+    }
+  };
+
+  const handleImportExcel = async (file: File) => {
+    try {
+      const buffer = await file.arrayBuffer();
+      const imported = parseExcelWorkbook(buffer);
+      if (imported.length === 0) {
+        pushToast('Aucune classe ou élève trouvé dans ce fichier Excel', 'danger');
+        return;
+      }
+      const { nextClasses, addedCount, updatedCount, lastClassId } = mergeImportedClasses(
+        state.classes,
+        imported
+      );
+      setState((prev) => ({
+        ...prev,
+        classes: nextClasses,
+        activeClassId: lastClassId ?? prev.activeClassId,
+      }));
+      setSettingsOpen(false);
+      setClassModal({ open: false, mode: 'create' });
+      pushToast(
+        `Excel importé : ${addedCount} ajoutée(s), ${updatedCount} mise(s) à jour`,
+        'success'
+      );
+    } catch {
+      pushToast('Impossible de lire ce fichier Excel', 'danger');
     }
   };
 
@@ -657,6 +686,7 @@ export function App() {
         initialName={classModal.mode === 'rename' ? activeClass?.name : ''}
         initialLevel={classModal.mode === 'rename' ? activeClass?.level : '1ère Année Moyenne'}
         onClose={() => setClassModal({ open: false, mode: 'create' })}
+        onImportExcel={handleImportExcel}
         onSubmit={handleClassModalSubmit}
       />
 
@@ -679,6 +709,7 @@ export function App() {
           pushToast('Sauvegarde JSON téléchargée', 'success');
         }}
         onImportBackup={handleImportBackup}
+        onImportExcel={handleImportExcel}
         onRequestReset={handleRequestReset}
       />
 

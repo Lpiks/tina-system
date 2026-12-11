@@ -863,6 +863,29 @@ input[type='number'] {
   gap: 8px;
 }
 
+.excel-import-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  border: 1px dashed var(--primary);
+  font-size: 12.5px;
+}
+
+.excel-import-banner strong {
+  color: var(--primary);
+  display: block;
+}
+
+.excel-import-banner p {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
 .modal-actions {
   display: flex;
   justify-content: flex-end;

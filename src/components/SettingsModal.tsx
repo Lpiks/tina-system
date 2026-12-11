@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Download, RotateCcw, Settings, Upload, X } from 'lucide-react';
+import { Download, FileSpreadsheet, RotateCcw, Settings, Upload, X } from 'lucide-react';
 import type { SchoolSettings } from '../types';
 
 export const SettingsModal: React.FC<{
@@ -9,6 +9,7 @@ export const SettingsModal: React.FC<{
   onSaveSettings: (next: SchoolSettings) => void;
   onExportBackup: () => void;
   onImportBackup: (jsonText: string) => void;
+  onImportExcel: (file: File) => void;
   onRequestReset: () => void;
 }> = ({
   open,
@@ -17,6 +18,7 @@ export const SettingsModal: React.FC<{
   onSaveSettings,
   onExportBackup,
   onImportBackup,
+  onImportExcel,
   onRequestReset,
 }) => {
   const [schoolName, setSchoolName] = useState(settings.schoolName);
@@ -24,6 +26,7 @@ export const SettingsModal: React.FC<{
   const [teacherName, setTeacherName] = useState(settings.teacherName);
   const [subject, setSubject] = useState(settings.subject);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const excelInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (open) {
@@ -66,6 +69,13 @@ export const SettingsModal: React.FC<{
       }
     };
     reader.readAsText(file);
+    e.target.value = '';
+  };
+
+  const handleExcelChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    onImportExcel(file);
     e.target.value = '';
   };
 
@@ -153,6 +163,21 @@ export const SettingsModal: React.FC<{
                 accept="application/json,.json"
                 className="sr-only"
                 onChange={handleFileChange}
+              />
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => excelInputRef.current?.click()}
+              >
+                <FileSpreadsheet size={15} />
+                <span>Importer Excel (.xlsx)</span>
+              </button>
+              <input
+                ref={excelInputRef}
+                type="file"
+                accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+                className="sr-only"
+                onChange={handleExcelChange}
               />
               <button type="button" className="btn-ghost-danger" onClick={onRequestReset}>
                 <RotateCcw size={15} />
