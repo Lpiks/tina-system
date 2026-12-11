@@ -200,6 +200,7 @@ export function App() {
     evalContinue?: string;
     devoir?: string;
     composition?: string;
+    observation?: string;
   }) => {
     const t = state.activeTrimester;
     if (studentModal.mode === 'create') {
@@ -207,14 +208,15 @@ export function App() {
         id: `${activeClass.id}-s-${Date.now().toString(36)}`,
         lastName: payload.lastName,
         firstName: payload.firstName,
-        t1: { points: 0, evalContinue: '', devoir: '', composition: '' },
-        t2: { points: 0, evalContinue: '', devoir: '', composition: '' },
-        t3: { points: 0, evalContinue: '', devoir: '', composition: '' },
+        t1: { points: 0, evalContinue: '', devoir: '', composition: '', observation: '' },
+        t2: { points: 0, evalContinue: '', devoir: '', composition: '', observation: '' },
+        t3: { points: 0, evalContinue: '', devoir: '', composition: '', observation: '' },
         [t]: {
           points: payload.points ?? 0,
           evalContinue: payload.evalContinue ?? '',
           devoir: payload.devoir ?? '',
           composition: payload.composition ?? '',
+          observation: payload.observation ?? '',
         },
       };
       updateClass(activeClass.id, (c) => ({
@@ -238,6 +240,7 @@ export function App() {
                   evalContinue: payload.evalContinue ?? s[t].evalContinue,
                   devoir: payload.devoir ?? s[t].devoir,
                   composition: payload.composition ?? s[t].composition,
+                  observation: payload.observation ?? s[t].observation,
                 },
               }
             : s
@@ -535,11 +538,21 @@ export function App() {
                             {student.lastName} {student.firstName}
                           </span>
                           <span className="student-grades-mini tabular-nums">
-                            {g.evalContinue || g.devoir || g.composition ? (
+                            {g.evalContinue || g.devoir || g.composition || g.observation ? (
                               <>
-                                Év: {g.evalContinue || '–'} · Dev: {g.devoir || '–'} · Comp:{' '}
-                                {g.composition || '–'}
-                                {moy && <strong> · Moy: {moy}</strong>}
+                                {(g.evalContinue || g.devoir || g.composition) && (
+                                  <>
+                                    Év: {g.evalContinue || '–'} · Dev: {g.devoir || '–'} · Comp:{' '}
+                                    {g.composition || '–'}
+                                    {moy && <strong> · Moy: {moy}</strong>}
+                                  </>
+                                )}
+                                {g.observation && (
+                                  <span className="obs-inline">
+                                    {(g.evalContinue || g.devoir || g.composition) ? ' · ' : ''}
+                                    {g.observation}
+                                  </span>
+                                )}
                               </>
                             ) : (
                               'Toucher pour saisir notes'

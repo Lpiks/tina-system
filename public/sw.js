@@ -1,4 +1,4 @@
-const CACHE_NAME = 'les-fiches-v15';
+const CACHE_NAME = 'les-fiches-v16';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

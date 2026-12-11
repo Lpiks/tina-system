@@ -11,6 +11,8 @@ export interface TrimesterGrades {
   composition: string;
   /** Optional manual override for Moyenne trimestrielle */
   moyenneOverride?: string;
+  /** Teacher observation / note for this trimester */
+  observation?: string;
 }
 
 export interface Student {

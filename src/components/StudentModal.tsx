@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { UserPlus, X } from 'lucide-react';
 import type { Student, TrimesterKey } from '../types';
-import { computeMoyenne, getTrimesterLabel } from '../utils/gradebook';
+import { computeMoyenne, getTrimesterLabel, suggestObservation } from '../utils/gradebook';
+
+const OBS_CHIPS = ['Très bien', 'Bien', 'Assez bien', 'Passable', 'À encourager'];
 
 export const StudentModal: React.FC<{
   open: boolean;
@@ -16,6 +18,7 @@ export const StudentModal: React.FC<{
     evalContinue?: string;
     devoir?: string;
     composition?: string;
+    observation?: string;
   }) => void;
 }> = ({ open, mode, trimester, student, onClose, onSave }) => {
   const [lastName, setLastName] = useState('');
@@ -24,6 +27,7 @@ export const StudentModal: React.FC<{
   const [evalContinue, setEvalContinue] = useState('');
   const [devoir, setDevoir] = useState('');
   const [composition, setComposition] = useState('');
+  const [observation, setObservation] = useState('');
 
   useEffect(() => {
     if (!open) return;
@@ -35,6 +39,7 @@ export const StudentModal: React.FC<{
       setEvalContinue(g.evalContinue);
       setDevoir(g.devoir);
       setComposition(g.composition);
+      setObservation(g.observation ?? '');
     } else {
       setLastName('');
       setFirstName('');
@@ -42,6 +47,7 @@ export const StudentModal: React.FC<{
       setEvalContinue('');
       setDevoir('');
       setComposition('');
+      setObservation('');
     }
   }, [open, mode, student, trimester]);
 
@@ -62,6 +68,7 @@ export const StudentModal: React.FC<{
     devoir,
     composition,
   });
+  const autoObs = suggestObservation(previewMoy);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -73,6 +80,7 @@ export const StudentModal: React.FC<{
       evalContinue: evalContinue.trim(),
       devoir: devoir.trim(),
       composition: composition.trim(),
+      observation: observation.trim(),
     });
   };
 
@@ -188,6 +196,41 @@ export const StudentModal: React.FC<{
                   onChange={(e) => setComposition(e.target.value)}
                   placeholder="/20"
                 />
+              </div>
+            </div>
+
+            <div className="form-field">
+              <div className="obs-label-row">
+                <label htmlFor="grade-obs">Observation / Note</label>
+                {autoObs && (
+                  <button
+                    type="button"
+                    className="obs-auto-btn"
+                    onClick={() => setObservation(autoObs)}
+                  >
+                    Auto : {autoObs}
+                  </button>
+                )}
+              </div>
+              <input
+                id="grade-obs"
+                type="text"
+                dir="auto"
+                value={observation}
+                onChange={(e) => setObservation(e.target.value)}
+                placeholder="Ex: Très bien, Participation active..."
+              />
+              <div className="obs-chips">
+                {OBS_CHIPS.map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    className={`obs-chip ${observation === chip ? 'is-active' : ''}`}
+                    onClick={() => setObservation(observation === chip ? '' : chip)}
+                  >
+                    {chip}
+                  </button>
+                ))}
               </div>
             </div>
           </div>

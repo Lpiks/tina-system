@@ -11,22 +11,52 @@ export function loadAppState(): AppState {
     if (!parsed || !Array.isArray(parsed.classes) || parsed.classes.length === 0) {
       return INITIAL_STATE;
     }
-    if ((parsed.version ?? 1) < INITIAL_STATE.version) {
+    if ((parsed.version ?? 1) < 2) {
       return INITIAL_STATE;
     }
+
+    let classes = parsed.classes;
+    if ((parsed.version ?? 1) < 3) {
+      const droppedByClass: Record<string, string[]> = {
+        '1am2': ['Semmati Badr Eddine'],
+        '1am3': ['Timest Yasmine', 'Kellati Assil Douha'],
+      };
+      classes = classes.map((c) => {
+        const dropped = droppedByClass[c.id];
+        let students = c.students;
+        if (dropped) {
+          students = students.filter(
+            (s) => !dropped.includes(`${s.lastName} ${s.firstName}`.trim())
+          );
+        }
+        if (c.id === '2am3') {
+          students = students.map((s) =>
+            s.lastName === 'Gueili' && s.firstName === 'Mohamed'
+              ? { ...s, lastName: 'Kebli' }
+              : s
+          );
+        }
+        return { ...c, students };
+      });
+      const class3am1 = INITIAL_STATE.classes.find((c) => c.id === '3am1');
+      if (class3am1 && !classes.some((c) => c.id === '3am1')) {
+        classes = [...classes, class3am1];
+      }
+    }
+
     return {
-      version: parsed.version ?? 1,
+      version: INITIAL_STATE.version,
       settings: {
         ...INITIAL_STATE.settings,
         ...(parsed.settings ?? {}),
         teacherName: parsed.settings?.teacherName || INITIAL_STATE.settings.teacherName,
         subject: parsed.settings?.subject || INITIAL_STATE.settings.subject,
       },
-      classes: parsed.classes,
+      classes,
       activeClassId:
-        parsed.classes.some((c) => c.id === parsed.activeClassId)
+        classes.some((c) => c.id === parsed.activeClassId)
           ? (parsed.activeClassId as string)
-          : parsed.classes[0].id,
+          : classes[0].id,
       activeTrimester:
         parsed.activeTrimester === 't1' ||
         parsed.activeTrimester === 't2' ||
@@ -76,6 +106,16 @@ export function computeMoyenne(g: TrimesterGrades): string {
   if (ev === null || dev === null || comp === null) return '';
   const moy = ((ev + dev) / 2 + comp * 2) / 3;
   return moy.toFixed(2).replace('.', ',');
+}
+
+export function suggestObservation(moyStr: string): string {
+  const moy = parseGrade(moyStr);
+  if (moy === null) return '';
+  if (moy >= 16) return 'Très bien';
+  if (moy >= 14) return 'Bien';
+  if (moy >= 12) return 'Assez bien';
+  if (moy >= 10) return 'Passable';
+  return 'À encourager';
 }
 
 export function formatPoints(points: number): string {
