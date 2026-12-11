@@ -305,10 +305,8 @@ export function App() {
         pushToast('Aucune classe ou élève trouvé dans ce fichier Excel', 'danger');
         return;
       }
-      const { nextClasses, addedCount, updatedCount, lastClassId } = mergeImportedClasses(
-        state.classes,
-        imported
-      );
+      const { nextClasses, addedCount, updatedCount, gradesCount, lastClassId } =
+        mergeImportedClasses(state.classes, imported, state.activeTrimester);
       setState((prev) => ({
         ...prev,
         classes: nextClasses,
@@ -317,7 +315,9 @@ export function App() {
       setSettingsOpen(false);
       setClassModal({ open: false, mode: 'create' });
       pushToast(
-        `Excel importé : ${addedCount} ajoutée(s), ${updatedCount} mise(s) à jour`,
+        `Excel importé : ${addedCount} ajoutée(s), ${updatedCount} mise(s) à jour${
+          gradesCount > 0 ? ` (${gradesCount} notes)` : ''
+        }`,
         'success'
       );
     } catch {
